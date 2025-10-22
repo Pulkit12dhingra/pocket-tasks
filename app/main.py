@@ -7,6 +7,7 @@ from pathlib import Path
 
 KV = Path(__file__).with_name("ui.kv").read_text(encoding="utf-8")
 
+
 class TasksModel:
     def __init__(self):
         self.items = []
@@ -19,6 +20,7 @@ class TasksModel:
     def remove(self, text: str):
         if text in self.items:
             self.items.remove(text)
+
 
 class TasksScreen(Screen):
     tasks = ListProperty([])
@@ -40,11 +42,14 @@ class TasksScreen(Screen):
         app.app_model.remove(text)
         self.tasks[:] = app.app_model.items
 
+
 class AboutScreen(Screen):
     pass
 
+
 class Root(ScreenManager):
     pass
+
 
 class PocketTasks(App):
     def build(self):
@@ -55,6 +60,7 @@ class PocketTasks(App):
     # Nice: start with a sample task on first frame so UI is ready
     def on_start(self):
         Clock.schedule_once(lambda *_: self.app_model.add("Try adding a task"))
+
 
 if __name__ == "__main__":
     PocketTasks().run()
