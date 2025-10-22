@@ -1,0 +1,83 @@
+#:kivy 2.3.0
+
+<IconButton@Button>:
+    size_hint_y: None
+    height: "44dp"
+
+<TaskItem@BoxLayout>:
+    size_hint_y: None
+    height: "48dp"
+    spacing: "8dp"
+    Label:
+        text: root.text
+        halign: "left"
+        valign: "middle"
+        text_size: self.size
+    Button:
+        text: "Delete"
+        size_hint_x: None
+        width: "88dp"
+        on_release: app.root.get_screen("tasks").delete_task(root.text)
+
+<TasksScreen>:
+    name: "tasks"
+    BoxLayout:
+        orientation: "vertical"
+        padding: "12dp"
+        spacing: "10dp"
+        BoxLayout:
+            size_hint_y: None
+            height: "44dp"
+            TextInput:
+                id: task_input
+                text: root.new_task
+                multiline: False
+                hint_text: "New task..."
+                on_text: root.new_task = self.text
+                on_text_validate: root.add_task()
+            Button:
+                text: "Add"
+                size_hint_x: None
+                width: "88dp"
+                on_release: root.add_task()
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: list
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                padding: "0dp"
+                spacing: "6dp"
+                on_kv_post:
+                    # Initial population
+                    for t in root.tasks: self.add_widget(TaskItem(text=t))
+                on_parent:
+                    # Keep synced when list changes
+                    self.clear_widgets()
+                    for t in root.tasks: self.add_widget(TaskItem(text=t))
+        BoxLayout:
+            size_hint_y: None
+            height: "44dp"
+            Button:
+                text: "About"
+                on_release: app.root.current = "about"
+
+<AboutScreen>:
+    name: "about"
+    BoxLayout:
+        orientation: "vertical"
+        padding: "18dp"
+        spacing: "12dp"
+        Label:
+            text: "[b]Pocket Tasks[/b]\\nA tiny Kivy sample."
+            markup: True
+        Button:
+            text: "Back"
+            size_hint_y: None
+            height: "44dp"
+            on_release: app.root.current = "tasks"
+
+Root:
+    TasksScreen:
+    AboutScreen:

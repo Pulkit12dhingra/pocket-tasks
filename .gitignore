@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+
+# Python build artifacts
+build/
+dist/
+bin/
+*.egg-info/
+.eggs/
+
+# Buildozer & python-for-android generated directories
+/.buildozer/
+/.buildozer\n+/.buildozer/*
+**/android/platform/
+**/android-ndk-*
+**/android-sdk-*
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# Archives and packages
+*.zip
+*.tar.gz
+*.egg
+
+# Signing keys
+debug.keystore
+
+# Native compiled files
+*.so
+
+# User-specific
+*.local
+
+# End

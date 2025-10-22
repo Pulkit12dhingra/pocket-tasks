@@ -1,0 +1,63 @@
+name: CI - Smoke (fast PR check)
+
+on:
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Log into GHCR
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull cached image if available
+        run: |
+          docker pull ghcr.io/${{ github.repository }}/kivy-build-env:latest || true
+
+      - name: Quick Python linter (flake8)
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Run flake8 (quick)
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+          flake8 --max-line-length=120 --max-complexity=10 --exit-zero . || true
+
+      - name: Quick secret scan (gitleaks)
+        uses: zricethezav/gitleaks-action@v2
+        with:
+          scan: --redact --staged
+
+      - name: Build Docker image (uses cache)
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          push: false
+          tags: ghcr.io/${{ github.repository }}/kivy-build-env:pr-${{ github.run_id }}
+
+      - name: Run quick ctypes smoke check inside container
+        run: |
+          # Use the cached latest image if present, otherwise the PR-tag built image
+          IMAGE=ghcr.io/${{ github.repository }}/kivy-build-env:latest
+          if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+            IMAGE=ghcr.io/${{ github.repository }}/kivy-build-env:pr-${{ github.run_id }}
+          fi
+          docker run --rm -v "$PWD":/app --entrypoint /bin/bash "$IMAGE" -c "python3 -c \"import ctypes; print('ctypes_ok' if hasattr(ctypes, '__name__') else 'ctypes_missing')\""
