@@ -57,9 +57,9 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository }}/kivy-build-env:latest
-          cache-from: type=registry,ref=ghcr.io/${{ github.repository }}/kivy-build-env:latest
-          cache-to: type=registry,ref=ghcr.io/${{ github.repository }}/kivy-build-env:latest,mode=max
+          tags: ghcr.io/pulkit12dhingra/task_manager/kivy-build-env:latest
+          cache-from: type=registry,ref=ghcr.io/pulkit12dhingra/task_manager/kivy-build-env:latest
+          cache-to: type=registry,ref=ghcr.io/pulkit12dhingra/task_manager/kivy-build-env:latest,mode=max
 
       - name: Run non-interactive build and capture logs
         run: |
