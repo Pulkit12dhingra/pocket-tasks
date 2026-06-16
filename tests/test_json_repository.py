@@ -69,7 +69,8 @@ def test_duplicate_ids_in_file_are_rejected(tmp_path):
 
 def test_duplicate_names_ignoring_case_in_file_are_rejected(tmp_path):
     path = tmp_path / "tasks.json"
-    JsonTaskRepository(path).save([make_task("Write report"), make_task("WRITE REPORT", "task-2")])
+    tasks = [make_task("Write report"), make_task("WRITE REPORT", "task-2")]
+    JsonTaskRepository(path).save(tasks)
     with pytest.raises(StorageError):
         JsonTaskRepository(path).load()
 
@@ -86,3 +87,22 @@ def test_task_text_with_unicode_and_special_characters_is_preserved(tmp_path):
     task = make_task('Review "quotes", café, 東京 and 🙂')
     repository.save([task])
     assert repository.load() == [task]
+
+
+def test_failed_atomic_replace_keeps_previous_file_and_cleans_temp(tmp_path, monkeypatch):
+    import app.storage.json_repository as repository_module
+
+    path = tmp_path / "tasks.json"
+    repository = JsonTaskRepository(path)
+    original_task = make_task()
+    repository.save([original_task])
+
+    def fail_replace(source, destination):
+        raise OSError("simulated disk failure")
+
+    monkeypatch.setattr(repository_module.os, "replace", fail_replace)
+    with pytest.raises(StorageError):
+        repository.save([make_task("New task", "task-2")])
+
+    assert repository.load() == [original_task]
+    assert list(tmp_path.glob(".tasks.json.*.tmp")) == []

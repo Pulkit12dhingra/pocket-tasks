@@ -4,8 +4,9 @@
 title = Task Manager
 package.name = taskmanager
 package.domain = org.taskmanager
-source.dir = app
-source.include_exts = py,kv,png,jpg,txt,ttf
+source.dir = .
+source.include_exts = py,kv,png,jpg,txt,ttf,json
+source.exclude_dirs = tests,docs,scripts,.github,.venv,bin,logs,.buildozer,venv
 version = 0.2.0
 
 # Kivy is packaged for Android by python-for-android. Cython is a build-tool
