@@ -2,6 +2,7 @@
 
 import pytest
 
+from app.storage.json_repository import JsonTaskRepository
 from app.services.task_service import (
     DuplicateTaskError,
     InvalidTaskError,
@@ -87,3 +88,16 @@ def test_failed_save_does_not_mutate_in_memory_state():
     with pytest.raises(OSError):
         service.add("Do not lose this")
     assert service.tasks == ()
+
+
+def test_tasks_survive_service_recreation_and_deletion(tmp_path):
+    path = tmp_path / "tasks.json"
+    first_service = TaskService(JsonTaskRepository(path))
+    task = first_service.add("Persistent task")
+
+    restored_service = TaskService(JsonTaskRepository(path))
+    assert restored_service.tasks == (task,)
+    assert restored_service.remove(task.id) is True
+
+    restarted_service = TaskService(JsonTaskRepository(path))
+    assert restarted_service.tasks == ()
