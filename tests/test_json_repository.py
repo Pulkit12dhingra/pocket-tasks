@@ -50,6 +50,7 @@ def test_malformed_json_raises_without_overwriting_source(tmp_path):
         {"schema_version": 99, "tasks": []},
         {"schema_version": 1, "tasks": {}},
         {"schema_version": 1, "tasks": [{"id": "x"}]},
+        {"schema_version": 1, "tasks": [None]},
     ],
 )
 def test_invalid_schema_or_records_raise_storage_error(tmp_path, payload):
