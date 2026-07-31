@@ -34,12 +34,9 @@ jobs:
 
       - name: Build debug APK
         run: |
+          set -o pipefail
           mkdir -p bin logs
-          docker run --rm \\
-            -v "$PWD:/app" \\
-            -w /app \\
-            task-manager-android-builder:ci \\
-            android debug 2>&1 | tee logs/android-build.log
+          docker run --rm -v "$PWD:/app" -w /app task-manager-android-builder:ci android debug 2>&1 | tee logs/android-build.log
 
       - name: Upload Android build log
         if: always()
