@@ -36,6 +36,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p bin logs
+          # CI runs the container as root; disable only Buildozer's interactive warning.
+          sed -i 's/^warn_on_root = 1$/warn_on_root = 0/' buildozer.spec
           docker run --rm -v "$PWD:/app" -w /app task-manager-android-builder:ci android debug 2>&1 | tee logs/android-build.log
 
       - name: Upload Android build log
