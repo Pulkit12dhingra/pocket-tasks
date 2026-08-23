@@ -57,9 +57,13 @@ RUN mkdir -p ${ANDROID_SDK_ROOT} && \
     unzip -q commandlinetools.zip -d cmdline-tools-temp && \
     mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools && \
     mv cmdline-tools-temp/* ${ANDROID_SDK_ROOT}/cmdline-tools/latest && \
-    rm -rf cmdline-tools.zip cmdline-tools-temp && \
+    rm -rf commandlinetools.zip cmdline-tools-temp && \
     yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses >/dev/null || true && \
-    ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+    ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2" && \
+    # Buildozer's installed version still probes the legacy tools/bin/sdkmanager path. \
+    mkdir -p ${ANDROID_SDK_ROOT}/tools/bin && \
+    printf '#!/bin/sh\\nexec ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "$@"\\n' > ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager && \
+    chmod +x ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager
 
 # Install uv package manager using pip first
 RUN python3 -m pip install uv
