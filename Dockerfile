@@ -60,7 +60,6 @@ RUN mkdir -p ${ANDROID_SDK_ROOT} && \
     rm -rf commandlinetools.zip cmdline-tools-temp && \
     yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses >/dev/null || true && \
     ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2" && \
-    # Buildozer's installed version still probes the legacy tools/bin/sdkmanager path. \
     mkdir -p ${ANDROID_SDK_ROOT}/tools/bin && \
     printf '#!/bin/sh\\nexec ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "$@"\\n' > ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager && \
     chmod +x ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager
