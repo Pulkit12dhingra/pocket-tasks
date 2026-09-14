@@ -61,7 +61,7 @@ RUN mkdir -p ${ANDROID_SDK_ROOT} && \
     yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses >/dev/null || true && \
     ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2" && \
     mkdir -p ${ANDROID_SDK_ROOT}/tools/bin && \
-    printf '#!/bin/sh\\nexec ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "$@"\\n' > ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager && \
+    printf '#!/bin/sh\nexec ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "$@"\n' > ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager && \
     chmod +x ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager
 
 # Install uv package manager using pip first
