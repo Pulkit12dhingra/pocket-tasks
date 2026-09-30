@@ -43,7 +43,8 @@ requirements = python3,kivy==2.3.0
 # the established Cython build recipes for Kivy and pyjnius rather than the
 # newer isolated PyProjectRecipe flow that currently fails in our host build.
 p4a.url = https://github.com/kivy/python-for-android
-p4a.branch = v2024.01.21
+p4a.branch = master
+p4a.commit = 957a3e5f8c270f7aa648ba185e5a68c1077a798d
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
