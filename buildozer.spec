@@ -39,9 +39,10 @@ version = 0.2.0
 # comma separated e.g. requirements = sqlite3,kivy
 requirements = python3,kivy==2.3.0
 
-# Pin python-for-android to the stable 2024.01.21 release. This release uses
-# the established Cython build recipes for Kivy and pyjnius rather than the
-# newer isolated PyProjectRecipe flow that currently fails in our host build.
+# Pin python-for-android to the known-good 2024.01.21 source revision. Do not
+# float to master: newer recipes select Python 3.14 and the PyProjectRecipe
+# path, which fails while building PyJNIus in this container. This revision's
+# HostPython recipe is Python 3.11.5 and retains the compatible build flow.
 p4a.url = https://github.com/kivy/python-for-android
 p4a.branch = master
 p4a.commit = 957a3e5f8c270f7aa648ba185e5a68c1077a798d
