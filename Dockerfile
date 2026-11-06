@@ -21,6 +21,7 @@ RUN dpkg --add-architecture i386 && \
     git \
     wget \
     unzip \
+    zip \
     openjdk-11-jdk \
     autoconf \
     libtool \
