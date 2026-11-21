@@ -1,9 +1,12 @@
 FROM --platform=linux/amd64 ubuntu:20.04
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV PIP_USER=0
-ENV PIP_NO_USER=1
-ENV PATH="/usr/local/bin:$PATH"
+# Do not set PIP_USER: python-for-android creates isolated virtualenvs and
+# pip must use the venv site-packages, not attempt a --user installation.
+# Ignore host/system pip configuration that may force user installs.
+ENV PIP_CONFIG_FILE=/dev/null
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PATH="$JAVA_HOME/bin:/usr/local/bin:$PATH"
 
 # Copy and set up entrypoint script
 COPY docker-entrypoint.sh /usr/local/bin/
@@ -19,7 +22,8 @@ RUN dpkg --add-architecture i386 && \
     git \
     wget \
     unzip \
-    openjdk-11-jdk \
+    zip \
+    openjdk-17-jdk \
     autoconf \
     libtool \
     pkg-config \
@@ -57,9 +61,12 @@ RUN mkdir -p ${ANDROID_SDK_ROOT} && \
     unzip -q commandlinetools.zip -d cmdline-tools-temp && \
     mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools && \
     mv cmdline-tools-temp/* ${ANDROID_SDK_ROOT}/cmdline-tools/latest && \
-    rm -rf cmdline-tools.zip cmdline-tools-temp && \
+    rm -rf commandlinetools.zip cmdline-tools-temp && \
     yes | ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses >/dev/null || true && \
-    ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+    ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --sdk_root=${ANDROID_SDK_ROOT} "platform-tools" "platforms;android-33" "build-tools;33.0.2" && \
+    mkdir -p ${ANDROID_SDK_ROOT}/tools/bin && \
+    printf '#!/bin/sh\\nexec ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager "$@"\\n' > ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager && \
+    chmod +x ${ANDROID_SDK_ROOT}/tools/bin/sdkmanager
 
 # Install uv package manager using pip first
 RUN python3 -m pip install uv

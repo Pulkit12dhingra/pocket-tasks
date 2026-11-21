@@ -17,21 +17,19 @@ bin/
 *.egg-info/
 .eggs/
 
-# Buildozer & python-for-android generated directories
+# Buildozer and Android toolchain
 /.buildozer/
-/.buildozer\n+/.buildozer/*
 **/android/platform/
 **/android-ndk-*
 **/android-sdk-*
 
-# Logs
+# Logs and local data
 logs/
 *.log
+tasks.json
 
-# macOS
+# macOS and IDEs
 .DS_Store
-
-# IDEs
 .vscode/
 .idea/
 *.iml
@@ -40,18 +38,12 @@ logs/
 .docker/
 docker-compose.override.yml
 
-# Archives and packages
+# Archives and native build outputs
 *.zip
 *.tar.gz
 *.egg
-
-# Signing keys
-debug.keystore
-
-# Native compiled files
 *.so
 
-# User-specific
+# Signing keys and user-specific files
+debug.keystore
 *.local
-
-# End
