@@ -24,7 +24,9 @@ The CI - Tests and lint workflow runs these checks on pushes and pull requests. 
 
 ## Android debug build
 
-The Android package is configured in buildozer.spec. The packaged app uses Kivy 2.3.1. The Dockerfile provides the host-side Buildozer toolchain and Android SDK/NDK dependencies; the Kivy version installed in that container is a host-side package and is separate from the Kivy recipe packaged into the Android application.
+Buildozer uses the repository root as its source directory. The root-level main.py delegates to the app package, allowing desktop and Android to share the same application modules. Tests, docs, scripts and workflow files are excluded from the packaged app.
+
+The Android package is configured in buildozer.spec and packages Kivy 2.3.1. The Dockerfile provides the host-side Buildozer toolchain and Android SDK/NDK dependencies; the Kivy version installed in that container is a host-side package and is separate from the Kivy recipe packaged into the Android application.
 
 Build the toolchain image and create a debug APK:
 
