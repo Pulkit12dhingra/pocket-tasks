@@ -3,6 +3,8 @@ FROM --platform=linux/amd64 ubuntu:20.04
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PIP_USER=0
 ENV PIP_NO_USER=1
+# Prevent Ubuntu's system pip configuration from forcing --user installs in P4A virtualenvs.
+ENV PIP_CONFIG_FILE=/dev/null
 ENV PATH="/usr/local/bin:$PATH"
 
 # Copy and set up entrypoint script
