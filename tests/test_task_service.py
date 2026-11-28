@@ -24,7 +24,6 @@ class MemoryRepository:
 
 
 @pytest.fixture
-
 def service():
     return TaskService(MemoryRepository())
 
