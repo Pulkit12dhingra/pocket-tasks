@@ -37,7 +37,13 @@ version = 0.2.0
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy==2.3.1
+requirements = python3,kivy==2.3.0
+
+# Pin python-for-android to the stable 2024.01.21 release. This release uses
+# the established Cython build recipes for Kivy and pyjnius rather than the
+# newer isolated PyProjectRecipe flow that currently fails in our host build.
+p4a.url = https://github.com/kivy/python-for-android
+p4a.branch = v2024.01.21
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
