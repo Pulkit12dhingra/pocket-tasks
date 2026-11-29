@@ -5,7 +5,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 # pip must use the venv site-packages, not attempt a --user installation.
 # Ignore host/system pip configuration that may force user installs.
 ENV PIP_CONFIG_FILE=/dev/null
-ENV PATH="/usr/local/bin:$PATH"
+ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ENV PATH="$JAVA_HOME/bin:/usr/local/bin:$PATH"
 
 # Copy and set up entrypoint script
 COPY docker-entrypoint.sh /usr/local/bin/
@@ -22,7 +23,7 @@ RUN dpkg --add-architecture i386 && \
     wget \
     unzip \
     zip \
-    openjdk-11-jdk \
+    openjdk-17-jdk \
     autoconf \
     libtool \
     pkg-config \
