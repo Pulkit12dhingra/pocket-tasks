@@ -10,10 +10,10 @@ package.name = taskmanager
 package.domain = org.taskmanager
 
 # (str) Source code where the main.py live
-source.dir = app
+source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
-source.include_exts = py,kv,png,jpg,txt,ttf
+source.include_exts = py,kv,png,jpg,txt,ttf,json
 
 # (list) List of inclusions using pattern matching
 #source.include_patterns = assets/*,images/*.png
@@ -22,14 +22,14 @@ source.include_exts = py,kv,png,jpg,txt,ttf
 #source.exclude_exts = spec
 
 # (list) List of directory to exclude (let empty to not exclude anything)
-#source.exclude_dirs = tests, bin, venv
+source.exclude_dirs = tests, docs, scripts, .github, .venv, bin, logs, .buildozer, venv
 
 # (list) List of exclusions using pattern matching
 # Do not prefix with './'
 #source.exclude_patterns = license,images/*/*.jpg
 
 # (str) Application versioning (method 1)
-version = 0.1
+version = 0.2.0
 
 # (str) Application versioning (method 2)
 # version.regex = __version__ = ['"](.*)['"]
@@ -37,7 +37,15 @@ version = 0.1
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy==2.3.0,Cython==0.29.33
+requirements = python3,kivy==2.3.0
+
+# Pin python-for-android to the known-good 2024.01.21 source revision. Do not
+# float to master: newer recipes select Python 3.14 and the PyProjectRecipe
+# path, which fails while building PyJNIus in this container. This revision's
+# HostPython recipe is Python 3.11.5 and retains the compatible build flow.
+p4a.url = https://github.com/kivy/python-for-android
+p4a.branch = master
+p4a.commit = 957a3e5f8c270f7aa648ba185e5a68c1077a798d
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
