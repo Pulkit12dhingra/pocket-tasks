@@ -14,7 +14,11 @@ A lightweight, offline-first task manager built with Python and Kivy for desktop
 
 ## Screenshots
 
-Screenshots can be added here after validating the redesigned interface on desktop and an Android device.
+| Task list | About |
+|:---:|:---:|
+| <img src="docs/screenshots/task-list.png" alt="Pocket Tasks screen showing a populated task list" width="300"> | <img src="docs/screenshots/about.png" alt="Pocket Tasks About screen" width="300"> |
+
+The screenshots show the app running locally with sample tasks; task data is stored on the device.
 
 ## Project structure
 
